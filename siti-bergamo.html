@@ -20,7 +20,23 @@ a.scuro:hover{color:#80612A}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.wa{transition:none}}
 </style><script>/* Offerta delle feste: un mese gratis a chi conferma entro il 31 gennaio 2027 compreso. Dal 1° febbraio sparisce da sola. */
 if(Date.now()>=Date.parse('2027-02-01T00:00:00+01:00'))document.documentElement.classList.add('finita')</script>
-<style>.poi{display:none}.finita .poi{display:inline}.finita .ora{display:none}</style>
+<style>.poi{display:none}.finita .poi{display:inline}.finita .ora{display:none!important}
+/* Vestito delle feste: vale solo finché dura l'offerta (html senza la classe "finita"). */
+.ramo{position:absolute;top:0;pointer-events:none}.ramo img{display:block;width:100%;height:auto}.specchio>img{transform:scaleX(-1)}
+.palla{position:absolute;top:var(--y);left:var(--x);width:var(--d);padding-top:var(--h);transform-origin:50% 0;animation:dondola 7s ease-in-out infinite alternate}.palla::before{content:"";position:absolute;top:0;left:50%;height:calc(var(--h) + 3px);border-left:1px solid #D8BC86}
+.palla:nth-of-type(2n){animation-duration:9s;animation-delay:-4s}@keyframes dondola{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.neve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.apre{position:relative;overflow:clip}.apre>div{position:relative}
+.apre .d{right:0;width:min(47vw,690px)}.apre .s{display:none}
+.dono{font:400 clamp(50px,4.6vw,62px)/1.05 'Pinyon Script',cursive}
+html:not(.finita) .apre figure{margin-top:150px!important}
+html:not(.finita) #prezzo-alto{gap:14px!important;padding:26px 24px 22px!important;background:#FFFDF8;color:#10291F;border:1px solid #D8BC86!important;outline:1px solid #D8BC8699;outline-offset:-8px;box-sizing:border-box}
+html:not(.finita) #prezzo-alto .cifre{color:#10291F!important;padding-top:18px;border-top:1px solid #C9B68F}html:not(.finita) #prezzo-alto a{color:#80612A!important}
+html:not(.finita) #prezzo{position:relative;overflow:clip;background:#10291F!important;color:#F6F1E6;padding-top:clamp(190px,17vw,250px)!important}html:not(.finita) #prezzo .grande{color:#D8BC86}
+#prezzo .ramo{width:min(54vw,520px)}#prezzo .s{left:0}#prezzo .d{right:0}
+html:not(.finita) .chiude{border-top:1px solid #d8bc8640}
+@media(max-width:860px){.apre .ramo{width:56vw}.apre .s{display:block;left:-3vw}.apre .d{right:-3vw}html:not(.finita) .apre{padding-top:calc(29vw + 34px)!important}html:not(.finita) .apre figure{margin-top:0!important}.apre .d .palla{--d:11vw!important;--h:4vw!important}.apre .d .palla:nth-of-type(1){--x:4%!important}.apre .d .palla:nth-of-type(2){--x:33%!important}.apre .d .palla:nth-of-type(3){--x:62%!important;--y:56%!important}#prezzo .palla{--d:12vw!important;--h:4vw!important}html:not(.finita) #prezzo{padding-top:calc(29vw + 50px)!important}}
+@media(prefers-reduced-motion:reduce){.palla{animation:none}}</style>
 </head><body>
 <div style="font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6; color: #10291F; background: #F6F1E6; overflow-x: clip">
 
@@ -31,15 +47,18 @@ if(Date.now()>=Date.parse('2027-02-01T00:00:00+01:00'))document.documentElement.
 </div>
 </header>
 
-<section style="background: #10291F; color: #F6F1E6; padding: clamp(36px, 5vw, 72px) clamp(20px, 5vw, 64px) clamp(60px, 7vw, 96px)">
+<section class="apre" style="background: #10291F; color: #F6F1E6; padding: clamp(36px, 5vw, 72px) clamp(20px, 5vw, 64px) clamp(60px, 7vw, 96px)">
+<canvas class="neve ora" id="neve" aria-hidden="true"></canvas>
+<div class="ramo s ora" style="position: absolute" aria-hidden="true"><img src="immagini/natale-fronda.svg" alt="" width="640" height="330"></div>
+<div class="ramo d specchio ora" style="position: absolute" aria-hidden="true"><img src="immagini/natale-fronda.svg" alt="" width="640" height="330"><span class="palla" style="--x:18%;--y:31%;--h:38px;--d:50px"><img src="immagini/natale-pallina-oro.svg" alt=""></span><span class="palla" style="--x:39%;--y:52%;--h:44px;--d:84px"><img src="immagini/natale-pallina-e.svg" alt=""></span><span class="palla" style="--x:63%;--y:68%;--h:30px;--d:60px"><img src="immagini/natale-pallina-rossa.svg" alt=""></span></div>
 <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: clamp(44px, 5vw, 72px)">
 <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
 <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(44px, 5vw, 64px); line-height: 1.04; text-wrap: balance">Un sito nuovo per la vostra attività a Bergamo.</h1>
 <p style="margin: 0; font-size: 19px; max-width: 44ch">Chi vi cerca dal telefono capisce subito chi siete, cosa fate e come contattarvi.</p>
 <div id="prezzo-alto" style="display: grid; gap: 16px; width: 100%; padding: 22px 0; border-top: 1px solid #D8BC8666; border-bottom: 1px solid #D8BC8666">
-<p class="ora" style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.15">Per le feste, un mese gratis</p>
-<p style="margin: 0; display: flex; align-items: flex-end; gap: 14px; color: #D8BC86"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(92px, 9vw, 120px); line-height: .8; font-variant-numeric: lining-nums; white-space: nowrap">19 €</span><span style="font-size: 19px; font-weight: 600; line-height: 1.3">+ IVA<br>al mese</span></p>
-<p style="margin: 0">Per i primi 3 mesi, poi 29 € + IVA al mese. <span class="ora">Se confermate entro il 31 gennaio, prima c’è un mese gratis dal giorno in cui il sito è online. </span><a href="#prezzo" style="color: #E5D3AE; white-space: nowrap">Cosa è compreso</a></p>
+<div class="ora" style="text-align: center; display: grid; gap: 8px"><p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.2; color: #80612A">Il nostro regalo per le feste</p><p class="dono" style="margin: 0">Un mese gratis</p><p style="margin: 0; text-wrap: balance">Se confermate entro il 31 gennaio, dal giorno in cui il sito è online.</p></div>
+<p class="cifre" style="margin: 0; display: flex; align-items: flex-end; gap: 14px; color: #D8BC86"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(92px, 9vw, 120px); line-height: .8; font-variant-numeric: lining-nums; white-space: nowrap">19 €</span><span style="font-size: 19px; font-weight: 600; line-height: 1.3">+ IVA<br>al mese</span></p>
+<p style="margin: 0"><span class="ora">Per i 3 mesi dopo quello gratis, poi 29 € + IVA al mese.</span><span class="poi">Per i primi 3 mesi, poi 29 € + IVA al mese.</span> <a href="#prezzo" style="color: #E5D3AE; white-space: nowrap">Cosa è compreso</a></p>
 </div>
 <a class="wa largo" href="https://wa.me/393337002599?text=Ciao%20Emmerre%20Studio%2C%20vorrei%20un%20sito%20per%20la%20mia%20attivit%C3%A0." target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; padding: 0 28px; background: #25D366; color: #10291F; font-weight: 600; font-size: 17px; text-decoration: none; "><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>Scriveteci su WhatsApp</span></a>
 <p style="margin: 0; color: #D8BC86; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.15">Preventivo e demo gratuiti</p>
@@ -89,19 +108,20 @@ if(Date.now()>=Date.parse('2027-02-01T00:00:00+01:00'))document.documentElement.
 </section>
 
 <section id="prezzo" style="background: #D8BC86; padding: clamp(60px, 8vw, 112px) clamp(20px, 5vw, 64px)">
+<div class="ramo s ora" aria-hidden="true"><img src="immagini/natale-fronda.svg" alt="" width="640" height="330"><span class="palla" style="--x:62%;--y:40%;--h:26px;--d:52px"><img src="immagini/natale-pallina-rossa.svg" alt=""></span></div><div class="ramo d specchio ora" aria-hidden="true"><img src="immagini/natale-fronda.svg" alt="" width="640" height="330"><span class="palla" style="--x:26%;--y:38%;--h:30px;--d:56px"><img src="immagini/natale-pallina-oro.svg" alt=""></span></div>
 <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 28px clamp(40px, 7vw, 100px)">
 <div style="flex: 1 1 380px; min-width: 0">
-<p style="margin: 0; font-weight: 600">Siti vetrina, per i primi 3 mesi</p>
-<p style="margin: 10px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(76px, 11vw, 136px); line-height: .95; font-variant-numeric: lining-nums; white-space: nowrap">19 € <span style="font-family: 'Instrument Sans', system-ui, sans-serif; font-size: clamp(20px, 2.4vw, 28px); font-weight: 600">+ IVA al mese</span></p>
+<p style="margin: 0; font-weight: 600">Siti vetrina, <span class="ora">per i 3 mesi dopo quello gratis</span><span class="poi">per i primi 3 mesi</span></p>
+<p class="grande" style="margin: 10px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(76px, 11vw, 136px); line-height: .95; font-variant-numeric: lining-nums; white-space: nowrap">19 € <span style="font-family: 'Instrument Sans', system-ui, sans-serif; font-size: clamp(20px, 2.4vw, 28px); font-weight: 600">+ IVA al mese</span></p>
 </div>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; text-wrap: balance; font-size: clamp(30px, 3.6vw, 40px)">Il prezzo lo sapete prima di iniziare.</h2>
-<p style="margin: 0; max-width: 48ch">Poi 29 € + IVA al mese.<br><br><span class="ora">Se confermate entro il 31 gennaio 2027, il primo mese è gratis, a partire dal giorno in cui il sito è online. Dopo il mese gratis iniziano i 3 mesi a 19 €.<br><br></span>Sono compresi l’indirizzo del sito, lo spazio online e le piccole modifiche. Le grandi modifiche hanno un prezzo a parte, che vi diciamo prima.</p>
+<p style="margin: 0; max-width: 48ch"><span class="poi">Poi 29 € + IVA al mese.<br><br></span><span class="ora">Se confermate entro il 31 gennaio 2027, il primo mese è gratis, a partire dal giorno in cui il sito è online. Poi pagate 19 € + IVA al mese per 3 mesi, e dopo 29 € + IVA al mese.<br><br></span>Sono compresi l’indirizzo del sito, lo spazio online e le piccole modifiche. Le grandi modifiche hanno un prezzo a parte, che vi diciamo prima.</p>
 </div>
 </div>
 </section>
 
-<section style="background: #10291F; color: #F6F1E6; padding: clamp(60px, 8vw, 112px) clamp(20px, 5vw, 64px)">
+<section class="chiude" style="background: #10291F; color: #F6F1E6; padding: clamp(60px, 8vw, 112px) clamp(20px, 5vw, 64px)">
 <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; text-wrap: balance">Raccontateci la vostra attività.</h2>
 <a class="wa largo" href="https://wa.me/393337002599?text=Ciao%20Emmerre%20Studio%2C%20vorrei%20un%20sito%20per%20la%20mia%20attivit%C3%A0." target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; padding: 0 28px; background: #25D366; color: #10291F; font-weight: 600; font-size: 17px; text-decoration: none; "><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>Scriveteci su WhatsApp</span></a>
@@ -116,4 +136,11 @@ if(Date.now()>=Date.parse('2027-02-01T00:00:00+01:00'))document.documentElement.
 </div>
 </footer>
 </div>
+<script>{// Neve leggera nella prima schermata, ferma quando non si vede o se il telefono chiede meno movimento.
+const c=document.getElementById('neve'),g=c.getContext('2d');if(!document.documentElement.classList.contains('finita')){const fermo=matchMedia('(prefers-reduced-motion: reduce)');let w,h,f=[],gira=false,vede=true,prima=0;
+const misura=()=>{const d=Math.min(2,devicePixelRatio||1);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);f=Array.from({length:Math.min(70,Math.round(w*h/9000))},()=>({x:Math.random()*w,y:Math.random()*h,r:.7+Math.random()*1.7,v:9+Math.random()*16,s:Math.random()*6.3}));disegna(0)};
+const disegna=dt=>{g.clearRect(0,0,w,h);for(const p of f){p.y+=p.v*dt;p.s+=dt*.6;if(p.y>h+4){p.y=-4;p.x=Math.random()*w}g.globalAlpha=.22+p.r*.2;g.fillStyle='#F6F1E6';g.beginPath();g.arc(p.x+Math.sin(p.s)*9,p.y,p.r,0,7);g.fill()}};
+const passo=t=>{if(!vede||fermo.matches){gira=false;return}disegna(Math.min(.05,(t-prima)/1000));prima=t;requestAnimationFrame(passo)};
+const parti=()=>{if(!gira&&vede&&!fermo.matches){gira=true;prima=performance.now();requestAnimationFrame(passo)}};
+new ResizeObserver(misura).observe(c);new IntersectionObserver(e=>{vede=e[e.length-1].isIntersecting;parti()}).observe(c);fermo.addEventListener('change',parti)}}</script>
 </body></html>
