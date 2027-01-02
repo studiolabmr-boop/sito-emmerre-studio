@@ -22,21 +22,19 @@ a.scuro:hover{color:#80612A}
 if(Date.now()>=Date.parse('2027-02-01T00:00:00+01:00'))document.documentElement.classList.add('finita')</script>
 <style>.poi{display:none}.finita .poi{display:inline}.finita .ora{display:none!important}
 /* Vestito delle feste: vale solo finché dura l'offerta (html senza la classe "finita"). */
-.ramo{position:absolute;top:0;pointer-events:none}.ramo img{display:block;width:100%;height:auto}.specchio>img{transform:scaleX(-1)}
-.palla{position:absolute;top:var(--y);left:var(--x);width:var(--d);padding-top:var(--h);transform-origin:50% 0;animation:dondola 7s ease-in-out infinite alternate}.palla::before{content:"";position:absolute;top:0;left:50%;height:calc(var(--h) + 3px);border-left:1px solid #D8BC86}
-.palla:nth-of-type(2n){animation-duration:9s;animation-delay:-4s}@keyframes dondola{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.ramo{position:absolute;top:0;pointer-events:none}.ramo>img,.ramo>canvas{display:block;position:absolute;top:0;left:0;width:100%;height:auto}.ramo>canvas{width:110%;height:110%}.ramo::before{content:"";display:block;padding-top:56.25%}.specchio>.verde{transform:scaleX(-1)}.specchio>canvas{left:-10%!important}
+.palla{position:absolute;top:var(--y);left:var(--x);width:var(--d);margin-left:calc(var(--d)/-2);padding-top:var(--h);transform-origin:50% 0;will-change:transform}.palla::before{content:"";position:absolute;top:0;left:50%;height:calc(var(--h) + 3px);border-left:1px solid #B79A63}.palla img{display:block;width:100%;height:auto}
 .neve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.apre{position:relative;overflow:clip}.apre>div{position:relative}
-.apre .d{right:0;width:min(47vw,690px)}.apre .s{display:none}
+.apre{position:relative;overflow:clip}.apre>div:not(.ramo){position:relative}
+.apre .d{right:0;width:min(46vw,640px)}.apre .s{display:none}
 .dono{font:400 clamp(50px,4.6vw,62px)/1.05 'Pinyon Script',cursive}
 html:not(.finita) .apre figure{margin-top:150px!important}
 html:not(.finita) #prezzo-alto{gap:14px!important;padding:26px 24px 22px!important;background:#FFFDF8;color:#10291F;border:1px solid #D8BC86!important;outline:1px solid #D8BC8699;outline-offset:-8px;box-sizing:border-box}
 html:not(.finita) #prezzo-alto .cifre{color:#10291F!important;padding-top:18px;border-top:1px solid #C9B68F}html:not(.finita) #prezzo-alto a{color:#80612A!important}
-html:not(.finita) #prezzo{position:relative;overflow:clip;background:#10291F!important;color:#F6F1E6;padding-top:clamp(190px,17vw,250px)!important}html:not(.finita) #prezzo .grande{color:#D8BC86}
-#prezzo .ramo{width:min(54vw,520px)}#prezzo .s{left:0}#prezzo .d{right:0}
+html:not(.finita) #prezzo{position:relative;overflow:clip;background:#10291F!important;color:#F6F1E6;padding-top:260px!important}html:not(.finita) #prezzo .grande{color:#D8BC86}
+#prezzo .ramo{width:min(54vw,460px)}#prezzo .s{left:0}#prezzo .d{right:0}
 html:not(.finita) .chiude{border-top:1px solid #d8bc8640}
-@media(max-width:860px){.apre .ramo{width:56vw}.apre .s{display:block;left:-3vw}.apre .d{right:-3vw}html:not(.finita) .apre{padding-top:calc(29vw + 34px)!important}html:not(.finita) .apre figure{margin-top:0!important}.apre .d .palla{--d:11vw!important;--h:4vw!important}.apre .d .palla:nth-of-type(1){--x:4%!important}.apre .d .palla:nth-of-type(2){--x:33%!important}.apre .d .palla:nth-of-type(3){--x:62%!important;--y:56%!important}#prezzo .palla{--d:12vw!important;--h:4vw!important}html:not(.finita) #prezzo{padding-top:calc(29vw + 50px)!important}}
-@media(prefers-reduced-motion:reduce){.palla{animation:none}}</style>
+@media(max-width:860px){.palla[data-largo]{display:none}.apre .ramo{width:58vw}.apre .s{display:block;left:-4vw}.apre .d{right:-4vw}html:not(.finita) .apre{padding-top:calc(32vw + 46px)!important}html:not(.finita) .apre figure{margin-top:0!important}.palla{--d:var(--dm)!important;--h:var(--hm)!important}html:not(.finita) #prezzo{padding-top:calc(32vw + 56px)!important}}</style>
 </head><body>
 <div style="font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6; color: #10291F; background: #F6F1E6; overflow-x: clip">
 
@@ -48,9 +46,10 @@ html:not(.finita) .chiude{border-top:1px solid #d8bc8640}
 </header>
 
 <section class="apre" style="background: #10291F; color: #F6F1E6; padding: clamp(36px, 5vw, 72px) clamp(20px, 5vw, 64px) clamp(60px, 7vw, 96px)">
-<canvas class="neve ora" id="neve" aria-hidden="true"></canvas>
-<div class="ramo s ora" style="position: absolute" aria-hidden="true"><img src="immagini/natale-fronda.svg" alt="" width="640" height="330"></div>
-<div class="ramo d specchio ora" style="position: absolute" aria-hidden="true"><img src="immagini/natale-fronda.svg" alt="" width="640" height="330"><span class="palla" style="--x:18%;--y:31%;--h:38px;--d:50px"><img src="immagini/natale-pallina-oro.svg" alt=""></span><span class="palla" style="--x:39%;--y:52%;--h:44px;--d:84px"><img src="immagini/natale-pallina-e.svg" alt=""></span><span class="palla" style="--x:63%;--y:68%;--h:30px;--d:60px"><img src="immagini/natale-pallina-rossa.svg" alt=""></span></div>
+<canvas class="neve ora" aria-hidden="true"></canvas>
+<div class="ramo s ora" aria-hidden="true"><img class="verde" src="immagini/natale-ramo.webp" alt="" width="1200" height="675"><span class="palla" style="--x:62%;--y:50%;--h:20px;--d:50px;--hm:5vw;--dm:10vw"><img src="immagini/natale-pallina-rossa.webp" alt="" width="280" height="350"></span></div>
+<div class="ramo d specchio ora" aria-hidden="true"><img class="verde" src="immagini/natale-ramo.webp" alt="" width="1200" height="675"><span class="palla" style="--x:13%;--y:55%;--h:34px;--d:58px;--hm:4vw;--dm:10vw"><img src="immagini/natale-pallina-oro.webp" alt="" width="280" height="350"></span><span class="palla" style="--x:43%;--y:46%;--h:44px;--d:92px;--hm:9vw;--dm:15vw"><img src="immagini/natale-pallina-e.webp" alt="" width="280" height="350"></span><span class="palla" style="--x:72%;--y:58%;--h:30px;--d:64px" data-largo><img src="immagini/natale-pallina-rossa.webp" alt="" width="280" height="350"></span></div>
+<canvas class="neve ora" aria-hidden="true"></canvas>
 <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: clamp(44px, 5vw, 72px)">
 <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
 <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(44px, 5vw, 64px); line-height: 1.04; text-wrap: balance">Un sito nuovo per la vostra attività a Bergamo.</h1>
@@ -108,7 +107,7 @@ html:not(.finita) .chiude{border-top:1px solid #d8bc8640}
 </section>
 
 <section id="prezzo" style="background: #D8BC86; padding: clamp(60px, 8vw, 112px) clamp(20px, 5vw, 64px)">
-<div class="ramo s ora" aria-hidden="true"><img src="immagini/natale-fronda.svg" alt="" width="640" height="330"><span class="palla" style="--x:62%;--y:40%;--h:26px;--d:52px"><img src="immagini/natale-pallina-rossa.svg" alt=""></span></div><div class="ramo d specchio ora" aria-hidden="true"><img src="immagini/natale-fronda.svg" alt="" width="640" height="330"><span class="palla" style="--x:26%;--y:38%;--h:30px;--d:56px"><img src="immagini/natale-pallina-oro.svg" alt=""></span></div>
+<div class="ramo s ora" aria-hidden="true"><img class="verde" src="immagini/natale-ramo.webp" alt="" width="1200" height="675"><span class="palla" style="--x:62%;--y:50%;--h:26px;--d:58px;--hm:5vw;--dm:11vw"><img src="immagini/natale-pallina-rossa.webp" alt="" width="280" height="350"></span></div><div class="ramo d specchio ora" aria-hidden="true"><img class="verde" src="immagini/natale-ramo.webp" alt="" width="1200" height="675"><span class="palla" style="--x:34%;--y:46%;--h:22px;--d:60px;--hm:6vw;--dm:12vw"><img src="immagini/natale-pallina-oro.webp" alt="" width="280" height="350"></span></div>
 <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 28px clamp(40px, 7vw, 100px)">
 <div style="flex: 1 1 380px; min-width: 0">
 <p style="margin: 0; font-weight: 600">Siti vetrina, <span class="ora">per i 3 mesi dopo quello gratis</span><span class="poi">per i primi 3 mesi</span></p>
@@ -136,11 +135,88 @@ html:not(.finita) .chiude{border-top:1px solid #d8bc8640}
 </div>
 </footer>
 </div>
-<script>{// Neve leggera nella prima schermata, ferma quando non si vede o se il telefono chiede meno movimento.
-const c=document.getElementById('neve'),g=c.getContext('2d');if(!document.documentElement.classList.contains('finita')){const fermo=matchMedia('(prefers-reduced-motion: reduce)');let w,h,f=[],gira=false,vede=true,prima=0;
-const misura=()=>{const d=Math.min(2,devicePixelRatio||1);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);f=Array.from({length:Math.min(70,Math.round(w*h/9000))},()=>({x:Math.random()*w,y:Math.random()*h,r:.7+Math.random()*1.7,v:9+Math.random()*16,s:Math.random()*6.3}));disegna(0)};
-const disegna=dt=>{g.clearRect(0,0,w,h);for(const p of f){p.y+=p.v*dt;p.s+=dt*.6;if(p.y>h+4){p.y=-4;p.x=Math.random()*w}g.globalAlpha=.22+p.r*.2;g.fillStyle='#F6F1E6';g.beginPath();g.arc(p.x+Math.sin(p.s)*9,p.y,p.r,0,7);g.fill()}};
-const passo=t=>{if(!vede||fermo.matches){gira=false;return}disegna(Math.min(.05,(t-prima)/1000));prima=t;requestAnimationFrame(passo)};
-const parti=()=>{if(!gira&&vede&&!fermo.matches){gira=true;prima=performance.now();requestAnimationFrame(passo)}};
-new ResizeObserver(misura).observe(c);new IntersectionObserver(e=>{vede=e[e.length-1].isIntersecting;parti()}).observe(c);fermo.addEventListener('change',parti)}}</script>
+<script>
+/* Vestito delle feste: neve, rami e palline che si muovono al passaggio del cursore o del dito. */
+(()=>{
+if(document.documentElement.classList.contains('finita'))return;
+const fermo=matchMedia('(prefers-reduced-motion: reduce)'),caso=(a,b)=>a+Math.random()*(b-a);
+const dito={x:-999,y:-999,vx:0,vy:0,t:0};
+const tocca=(x,y,nuovo)=>{const n=performance.now(),d=Math.max(8,n-dito.t)/1000;
+  if(nuovo||n-dito.t>140){dito.vx=dito.vy=0}else{const l=v=>Math.max(-1800,Math.min(1800,v));dito.vx=dito.vx*.5+l((x-dito.x)/d)*.5;dito.vy=dito.vy*.5+l((y-dito.y)/d)*.5}
+  dito.x=x;dito.y=y;dito.t=n;avvia()};
+addEventListener('pointermove',e=>{if(e.pointerType!='touch')tocca(e.clientX,e.clientY)},{passive:true});
+for(const k of['touchstart','touchmove'])addEventListener(k,e=>tocca(e.touches[0].clientX,e.touches[0].clientY,k=='touchstart'),{passive:true});
+/* un tocco secco su una pallina la fa dondolare */
+addEventListener('pointerdown',e=>{for(const s of scene)for(const r of s.rami)for(const p of r.palle){const dx=p.cx-e.clientX,dy=p.cy-e.clientY;if(Math.hypot(dx,dy)<p.r+14){p.w+=(dx>=0?1:-1)*3.2;avvia()}}},{passive:true});
+let scorri=scrollY,spinta=0;addEventListener('scroll',()=>{spinta+=(scrollY-scorri);scorri=scrollY},{passive:true});
+
+/* Ramo: la foto è tesa su una rete di molle, ferma dove il ramo nasce e più morbida verso le punte. */
+const C=16,R=10,M=1.1;
+class Ramo{constructor(el){this.el=el;this.img=el.querySelector('.verde');this.sp=el.classList.contains('specchio');
+  this.n=[];for(let j=0;j<=R;j++)for(let i=0;i<=C;i++){const u=i/C,v=j/R;this.n.push({u,v,x:0,y:0,a:0,b:0,f:Math.min(1,Math.hypot(u,v*1.3)*1.05),px:Math.min(1,u*6),py:Math.min(1,v*5)})}
+  this.palle=[...el.querySelectorAll('.palla')].map((e,i)=>({e,a:caso(-.03,.03),w:0,i,fase:caso(0,6),cx:-999,cy:-999,r:0,ox:0}));
+  this.misura();if(this.img.complete&&this.img.naturalWidth)this.tela();else this.img.addEventListener('load',()=>this.tela(),{once:true})}
+  misura(){this.w=this.el.clientWidth;this.h=this.el.clientHeight;for(const p of this.palle){const s=getComputedStyle(p.e);p.d=p.e.offsetWidth;p.filo=parseFloat(s.paddingTop);p.l=p.e.offsetHeight-p.d/2;p.r=p.d/2;p.x0=p.e.offsetLeft+p.r;p.y0=p.e.offsetTop;
+      const u=this.sp?1-p.x0/this.w:p.x0/this.w;p.nodo=Math.min(R,Math.round(p.y0/this.h*R))*(C+1)+Math.max(0,Math.min(C,Math.round(u*C)))}
+    if(this.c){const d=Math.min(2,devicePixelRatio||1);this.c.width=this.w*M*d;this.c.height=this.h*M*d;this.g.viewport(0,0,this.c.width,this.c.height)}}
+  tela(){if(this.c)return;const c=document.createElement('canvas'),g=c.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true});if(!g)return;
+    try{const P=g.createProgram();for(const[k,s]of[[g.VERTEX_SHADER,'#version 300 es\nin vec2 p,t;out vec2 q;void main(){q=t;gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0,1);}'],[g.FRAGMENT_SHADER,'#version 300 es\nprecision mediump float;in vec2 q;uniform sampler2D s;out vec4 o;void main(){o=texture(s,q,-.6);}']]){const h=g.createShader(k);g.shaderSource(h,s);g.compileShader(h);g.attachShader(P,h)}
+      g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return;g.useProgram(P);
+      g.bindTexture(g.TEXTURE_2D,g.createTexture());g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,this.img);g.generateMipmap(g.TEXTURE_2D);
+      g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+      const at=(n,dati,uso)=>{g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,dati,uso);const l=g.getAttribLocation(P,n);g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0)};
+      at('t',new Float32Array(this.n.flatMap(n=>[n.u,n.v])),g.STATIC_DRAW);this.v=new Float32Array(this.n.length*2);at('p',this.v,g.DYNAMIC_DRAW);
+      const k=[];for(let j=0;j<R;j++)for(let i=0;i<C;i++){const a=j*(C+1)+i;k.push(a,a+1,a+C+1,a+1,a+C+2,a+C+1)}this.k=k.length;g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(k),g.STATIC_DRAW)
+    }catch(e){return}
+    this.g=g;this.c=c;c.className='verde';c.addEventListener('webglcontextlost',()=>{this.c=null;c.remove();this.img.style.visibility=''});this.misura();this.el.insertBefore(c,this.img);this.disegna();this.img.style.visibility='hidden'}
+  muovi(dt,t,vivo){const q=this.el.getBoundingClientRect(),s=this.sp?-1:1,mx=(this.sp?q.right-dito.x:dito.x-q.left),my=dito.y-q.top,vx=dito.vx*s,vy=dito.vy,W=this.w,H=this.h,raggio=Math.max(60,W*.17),n=this.n,lim=W*.05;
+    const aria=fermo.matches?0:1,sc=-spinta*.9;
+    for(let i=0;i<n.length;i++){const o=n[i],c=i%(C+1),su=i>C?n[i-C-1]:o,gi=i<n.length-C-1?n[i+C+1]:o,sx=c?n[i-1]:o,dx=c<C?n[i+1]:o;
+      let fx=-62*o.x+150*((su.x+gi.x+sx.x+dx.x)/4-o.x),fy=-62*o.y+150*((su.y+gi.y+sx.y+dx.y)/4-o.y);
+      fy+=aria*o.f*W*.16*(Math.sin(t*1.1+o.u*3)+.5*Math.sin(t*2.3+o.v*5));fx+=aria*o.f*W*.07*Math.sin(t*.9+o.v*4);fy+=sc*o.f*9;
+      if(vivo){const a=o.u*W+o.x-mx,b=o.v*H+o.y-my,d=Math.hypot(a,b);if(d<raggio){const k=(1-d/raggio)**2*o.f;fx+=vx*k*9+a/(d+8)*k*900;fy+=vy*k*9+b/(d+8)*k*900}}
+      o.a=(o.a+fx*dt)*Math.exp(-3.4*dt);o.b=(o.b+fy*dt)*Math.exp(-3.4*dt)}
+    for(const o of n){o.x=Math.max(-lim,Math.min(lim,o.x+o.a*dt))*o.px;o.y=Math.max(-lim,Math.min(lim,o.y+o.b*dt))*o.py}
+    for(const p of this.palle){if(!p.d)continue;const o=n[p.nodo],ax=o.x*s,ay=o.y,sposta=(ax-p.ox)/Math.max(dt,.004);p.ox=ax;
+      p.cx=q.left+p.x0+ax-Math.sin(p.a)*p.l;p.cy=q.top+p.y0+ay+Math.cos(p.a)*p.l;
+      let f=-21*Math.sin(p.a)+aria*.35*Math.sin(t*.8+p.fase)+Math.max(-3,Math.min(3,sposta*.03));
+      if(vivo){const a=p.cx-dito.x,b=p.cy-dito.y,d=Math.hypot(a,b),z=p.r+16;if(d<z){const k=1-d/z*.6;f-=(dito.vx*.16*k*60/Math.max(60,p.l)+(a/(d+6))*14*k);o.b+=dito.vy*.02}}
+      p.w=(p.w+f*dt)*Math.exp(-.95*dt);p.w=Math.max(-7,Math.min(7,p.w));p.a+=p.w*dt;if(Math.abs(p.a)>1.05){p.a=Math.sign(p.a)*1.05;p.w*=-.3}
+      p.ax=ax;p.ay=ay}
+    /* le palline si urtano, non si attraversano */
+    for(let i=0;i<this.palle.length;i++)for(let j=i+1;j<this.palle.length;j++){const a=this.palle[i],b=this.palle[j];if(!a.d||!b.d)continue;const dx=b.cx-a.cx,d=Math.hypot(dx,b.cy-a.cy),m=a.r+b.r-d;if(m>0){const s=dx>0?1:-1;a.a+=s*m/2/a.l;b.a-=s*m/2/b.l;const w=a.w;a.w=b.w*.8;b.w=w*.8}}
+    for(const p of this.palle)if(p.d)p.e.style.transform=`translate(${p.ax.toFixed(2)}px,${p.ay.toFixed(2)}px) rotate(${p.a.toFixed(4)}rad)`}
+  disegna(){if(!this.c){/* senza grafica 3D il ramo si muove tutto insieme */
+      const o=this.n[Math.round(R*.6)*(C+1)+C-3],a=(o.y/this.w*1.1).toFixed(4);this.img.style.transformOrigin=this.sp?'100% 0':'0 0';this.img.style.transform=this.sp?`rotate(${-a}rad) translateX(-100%) scaleX(-1)`:`rotate(${a}rad)`;return}
+    const g=this.g,v=this.v,W=this.w*M,H=this.h*M;let k=0;for(const o of this.n){v[k++]=(o.u*this.w+o.x)/W;v[k++]=(o.v*this.h+o.y)/H}
+    g.bufferSubData(g.ARRAY_BUFFER,0,v);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.drawElements(g.TRIANGLES,this.k,g.UNSIGNED_SHORT,0)}}
+
+/* Neve: fiocchi irregolari e morbidi, su piani diversi (lontani, medi, vicini e sfocati), portati dal vento. */
+const fiocchi=Array.from({length:8},(_,i)=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),n=i<6?9:1;
+  for(let k=0;k<n;k++){const a=caso(0,6.3),d=n>1?caso(0,13):0,x=32+Math.cos(a)*d,y=32+Math.sin(a)*d,r=n>1?caso(8,17):30,s=g.createRadialGradient(x,y,0,x,y,r);
+    s.addColorStop(0,`rgba(255,255,255,${n>1?.5:.8})`);s.addColorStop(.45,`rgba(250,250,246,${n>1?.24:.3})`);s.addColorStop(1,'rgba(246,244,238,0)');g.fillStyle=s;g.fillRect(0,0,64,64)}return c});
+class Neve{constructor(a,b){this.c=[a,b];this.g=this.c.map(c=>c.getContext('2d'));this.misura()}
+  misura(){const d=Math.min(2,devicePixelRatio||1);this.w=this.c[0].clientWidth;this.h=this.c[0].clientHeight;this.c.forEach((c,i)=>{c.width=this.w*d;c.height=this.h*d;this.g[i].setTransform(d,0,0,d,0,0)});
+    const n=Math.min(320,Math.round(this.w*this.h/3000));this.f=Array.from({length:n},()=>{const k=Math.random(),z=k<.58?caso(.15,.4):k<.965?caso(.45,.8):caso(.9,1.15),sf=z>.9;
+      return{z,sf,x:caso(0,this.w),y:caso(0,this.h),r:sf?caso(5,9):.9+z*z*5.2,v:16+z*52+caso(-5,5),o:sf?caso(.22,.38):.32+z*.62,s:caso(0,6.3),q:caso(.5,1.3),am:caso(4,16)*z,g:caso(0,6.3),gv:caso(-.7,.7),i:sf?6:Math.floor(caso(0,6)),vx:0,vy:0}});this.disegna()}
+  muovi(dt,t,vivo){const q=this.c[0].getBoundingClientRect(),mx=dito.x-q.left,my=dito.y-q.top,vento=10*Math.sin(t*.13)+7*Math.sin(t*.37+1)+4*Math.sin(t*.9+2);
+    for(const p of this.f){p.s+=dt*p.q;p.g+=p.gv*dt;if(vivo){const a=p.x-mx,b=p.y-my,d=Math.hypot(a,b);if(d<110){const k=(1-d/110)*p.z;p.vx+=dito.vx*k*dt*2.4;p.vy+=dito.vy*k*dt*1.6}}
+      p.vx*=Math.exp(-1.6*dt);p.vy*=Math.exp(-1.6*dt);p.x+=(vento*(.4+p.z)+Math.cos(p.s)*p.am+p.vx)*dt;p.y+=(p.v+Math.sin(p.s*1.7)*p.am*.35+p.vy)*dt;
+      if(p.y>this.h+16){p.y=-16;p.x=caso(-20,this.w+20)}if(p.x>this.w+20)p.x=-18;else if(p.x<-20)p.x=this.w+18}}
+  disegna(){for(const g of this.g)g.clearRect(0,0,this.w,this.h);for(const p of this.f){const g=this.g[p.z>.42?1:0],r=p.r*1.7;g.globalAlpha=p.o;if(p.r<2.2){g.drawImage(fiocchi[p.i],p.x-r,p.y-r,r*2,r*2);continue}
+      g.save();g.translate(p.x,p.y);g.rotate(p.g);g.drawImage(fiocchi[p.i],-r,-r*.86,r*2,r*1.72);g.restore()}}}
+
+const scene=['.apre','#prezzo'].map(s=>document.querySelector(s)).map(el=>{const n=el.querySelectorAll('canvas.neve');return{el,vede:false,rami:[...el.querySelectorAll('.ramo')].map(r=>new Ramo(r)),neve:n.length?new Neve(n[0],n[1]):null}});
+let gira=false,prima=0;
+const passo=ora=>{const dt=Math.min(.032,(ora-prima)/1000),t=ora/1000,vivo=ora-dito.t<120;prima=ora;let visto=false;
+  for(const s of scene)if(s.vede){visto=true;for(const r of s.rami)if(r.w){for(let k=0;k<2;k++)r.muovi(dt/2,t,vivo);r.disegna()}if(s.neve&&!fermo.matches){s.neve.muovi(dt,t,vivo);s.neve.disegna()}}
+  spinta*=.8;if(!vivo)dito.vx=dito.vy=0;
+  if(visto&&(!fermo.matches||ora-dito.t<6000))requestAnimationFrame(passo);else gira=false};
+function avvia(){if(!gira&&scene.some(s=>s.vede)){gira=true;prima=performance.now();requestAnimationFrame(passo)}}
+const occhio=new IntersectionObserver(v=>{for(const e of v)scene.find(s=>s.el==e.target).vede=e.isIntersecting;avvia()});
+const metro=new ResizeObserver(v=>{for(const e of v){const s=scene.find(s=>s.el==e.target);s.rami.forEach(r=>{r.misura();r.disegna()});if(s.neve&&(s.neve.w!=e.target.clientWidth||Math.abs(s.neve.h-e.target.clientHeight)>4))s.neve.misura()}});
+for(const s of scene){occhio.observe(s.el);metro.observe(s.el)}
+fermo.addEventListener('change',avvia)
+})()
+</script>
 </body></html>
