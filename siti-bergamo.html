@@ -187,7 +187,7 @@ class Ramo{constructor(el){this.el=el;this.img=el.querySelector('.verde');this.s
     for(let i=0;i<this.palle.length;i++)for(let j=i+1;j<this.palle.length;j++){const a=this.palle[i],b=this.palle[j];if(!a.d||!b.d)continue;const dx=b.cx-a.cx,d=Math.hypot(dx,b.cy-a.cy),m=a.r+b.r-d;if(m>0){const s=dx>0?1:-1;a.a+=s*m/2/a.l;b.a-=s*m/2/b.l;const w=a.w;a.w=b.w*.8;b.w=w*.8}}
     for(const p of this.palle)if(p.d)p.e.style.transform=`translate(${p.ax.toFixed(2)}px,${p.ay.toFixed(2)}px) rotate(${p.a.toFixed(4)}rad)`}
   disegna(){if(!this.c){/* senza grafica 3D il ramo si muove tutto insieme */
-      const o=this.n[Math.round(R*.6)*(C+1)+C-3],a=(o.y/this.w*1.1).toFixed(4);this.img.style.transformOrigin=this.sp?'100% 0':'0 0';this.img.style.transform=this.sp?`rotate(${-a}rad) translateX(-100%) scaleX(-1)`:`rotate(${a}rad)`;return}
+      const o=this.n[Math.round(R*.6)*(C+1)+C-3],a=(o.y/this.w*1.1).toFixed(4);this.img.style.transformOrigin=this.sp?'100% 0':'0 0';this.img.style.transform=this.sp?`translateY(-4%) rotate(${-a}rad) translateX(-100%) scaleX(-1)`:`translateY(-4%) rotate(${a}rad)`;return}
     const g=this.g,v=this.v,W=this.w*M,H=this.h*M;let k=0;for(const o of this.n){v[k++]=(o.u*this.w+o.x)/W;v[k++]=(o.v*this.h+o.y)/H}
     g.bufferSubData(g.ARRAY_BUFFER,0,v);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.drawElements(g.TRIANGLES,this.k,g.UNSIGNED_SHORT,0)}}
 
